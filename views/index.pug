@@ -1,23 +1,72 @@
 extends layout
 
 block content
-  h1= title
-  p Welcome to #{title}
-  ol
-  each val in todos
-    li
-      span= val.task + ' - '
-      if val.completed > 0
-        span Completed
-      else
-        span Not Completed
-      form(method='POST' action='/delete')
-        input(type='hidden', name='id', value=val.id)
-        button(type='submit') Delete
+  //- Hero
+  section.hero
+    .hero__content
+      .hero__logo-wrap
+        img.hero__logo(src='/images/logo-dark.png' alt='Downtown Donuts logo')
+      h1.hero__title Downtown Donuts
+      p.hero__sub Handcrafted donuts &amp; coffee, served with heart since 1992.
+      .hero__actions
+        a.btn.btn--gold(href='/menu') See Our Menu
+        a.btn.btn--outline(href='/about') Our Story
+    .hero__arc
+      svg(viewBox='0 0 1440 80' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none')
+        path(d='M0,80 Q720,0 1440,80 L1440,80 L0,80 Z' fill='#F7F7F7')
 
-  hr
-  h2 Add a new task
-  form(method='POST' action='/create')
-    label(for='task') Task:
-    input(type='text', name='task', id='task', required)
-    button(type='submit') Create Task
+  //- Features strip
+  section.strip
+    .strip__item
+      .strip__icon 🍩
+      p.strip__label Fresh Daily
+    .strip__item
+      .strip__icon ☕
+      p.strip__label Small-Batch Coffee
+    .strip__item
+      .strip__icon 🏡
+      p.strip__label Family Owned
+    .strip__item
+      .strip__icon 📍
+      p.strip__label Downtown Since 1992
+
+  //- Signature section
+  section.signature
+    .signature__text
+      span.eyebrow What makes us different
+      h2 Made with flour, butter, and a whole lot of love.
+      p Every donut at Downtown Donuts is mixed, cut, and glazed in-house each morning. No shortcuts. No freezers. Just real ingredients and recipes that have kept our neighbors coming back for over thirty years.
+      a.btn.btn--dark(href='/menu') Browse the Menu
+    .signature__visual
+      .donut-stack
+        .donut.donut--1
+        .donut.donut--2
+        .donut.donut--3
+
+  //- Order online
+  section.order(id='order')
+    .divider
+    h2.order__heading Order Online
+    p.order__sub We partner with your favorite delivery platforms so you can get Downtown Donuts wherever you are.
+    .order__platforms
+      a.platform(href='https://ubereats.com' target='_blank' rel='noopener')
+        span.platform__name UberEats
+        span.platform__arrow →
+      a.platform(href='https://doordash.com' target='_blank' rel='noopener')
+        span.platform__name DoorDash
+        span.platform__arrow →
+
+  //- Comments teaser
+  section.teaser
+    .divider
+    .teaser__inner
+      h2 What our neighbors are saying
+      if recentComments && recentComments.length
+        .comments-preview
+          each c in recentComments
+            blockquote.comment-card
+              p= c.body
+              cite — #{c.name}
+      else
+        p.teaser__empty No comments yet — be the first!
+      a.btn.btn--dark(href='/comments') Leave a Comment

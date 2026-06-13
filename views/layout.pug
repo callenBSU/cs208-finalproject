@@ -1,7 +1,55 @@
 doctype html
-html
+html(lang='en')
   head
-    title= title
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title= title + ' | Downtown Donuts'
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;0,600;1,400&display=swap')
     link(rel='stylesheet', href='/stylesheets/style.css')
   body
-    block content
+    nav.nav
+      .nav__inner
+        a.nav__logo(href='/')
+          img(src='/images/logo-dark.png' alt='Downtown Donuts' class='nav__logo-img')
+        button.nav__toggle(aria-label='Toggle menu' aria-expanded='false')
+          span
+          span
+          span
+        ul.nav__links
+          li: a(href='/') Home
+          li: a(href='/menu') Menu
+          li: a(href='/about') Our Story
+          li: a(href='/comments') Comments
+          li.nav__order: a(href='#order') Order Online
+
+    main
+      block content
+
+    footer.footer
+      .footer__inner
+        .footer__brand
+          a.footer__logo-link(href='/')
+            img(src='/images/logo-dark.png' alt='Downtown Donuts' class='footer__logo-img')
+          p Since 1992
+        .footer__links
+          a(href='/') Home
+          a(href='/menu') Menu
+          a(href='/about') Our Story
+          a(href='/comments') Comments
+        .footer__contact
+          p 123 Main Street, Downtown
+          p Mon–Fri 6am–6pm &nbsp;|&nbsp; Sat–Sun 7am–5pm
+          a(href='mailto:jdoe@downtowndonuts.com') jdoe@downtowndonuts.com
+      .footer__bottom
+        p &copy; 2025 Downtown Donuts. All rights reserved.
+
+    script.
+      const toggle = document.querySelector('.nav__toggle');
+      const links = document.querySelector('.nav__links');
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        links.classList.toggle('nav__links--open');
+      });

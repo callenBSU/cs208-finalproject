@@ -1,0 +1,41 @@
+extends layout
+
+block content
+  section.page-hero.page-hero--short
+    img.page-hero__logo(src='/images/logo-dark.png' alt='Downtown Donuts')
+    h1.page-hero__title Leave a Comment
+    p.page-hero__sub Tell us about your visit — we read every one.
+    .hero__arc
+      svg(viewBox='0 0 1440 80' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none')
+        path(d='M0,80 Q720,0 1440,80 L1440,80 L0,80 Z' fill='#F7F7F7')
+
+  section.comments-section
+    .comments-form-wrap
+      if success
+        .form-success
+          p ✓ Thanks for your comment! We really appreciate it.
+      if error
+        .form-error
+          p= error
+
+      form.comment-form(method='POST' action='/comments')
+        .form-row
+          label(for='name') Your name
+          input#name(type='text' name='name' required placeholder='Maria C.')
+        .form-row
+          label(for='body') Your comment
+          textarea#body(name='body' rows='5' required placeholder='I come here every Saturday morning...')
+        button.btn.btn--gold(type='submit') Post Comment
+
+    .comments-list
+      .divider
+      h2 What people are saying
+      if comments && comments.length
+        each c in comments
+          article.comment-card
+            p.comment-card__body= c.body
+            footer.comment-card__footer
+              cite.comment-card__name — #{c.name}
+              time.comment-card__date= new Date(c.created_at).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'})
+      else
+        p.comments-empty No comments yet. Be the first to share your experience!

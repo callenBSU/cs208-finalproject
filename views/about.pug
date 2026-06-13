@@ -1,0 +1,53 @@
+extends layout
+
+block content
+  section.page-hero
+    img.page-hero__logo(src='/images/logo-dark.png' alt='Downtown Donuts')
+    h1.page-hero__title Our Story
+    p.page-hero__sub Thirty years of mornings, one donut at a time.
+    .hero__arc
+      svg(viewBox='0 0 1440 80' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none')
+        path(d='M0,80 Q720,0 1440,80 L1440,80 L0,80 Z' fill='#F7F7F7')
+
+  section.about-body
+    .about-grid
+      .about-text
+        .divider.divider--left
+        h2 How it started
+        p In 1992, Maria and Lou Caruso opened a tiny storefront on the corner of Main and 3rd with a single fryer, two folding tables, and a recipe notebook passed down from Lou's grandmother in Naples. The plan was simple: make the best donut in town, open early, and close when they ran out.
+        p They ran out by 8 a.m. on day one.
+        p Word spread fast. By the end of that first year, the line stretched half a block before sunrise. They hired their first employee — Maria's nephew, Danny — and never looked back.
+
+      .about-timeline
+        .timeline-item
+          span.timeline-year 1992
+          p Doors open on Main Street. The classic glazed is born.
+        .timeline-item
+          span.timeline-year 1998
+          p We add espresso drinks after customers kept asking for "something to wash it down with."
+        .timeline-item
+          span.timeline-year 2005
+          p Third generation joins the kitchen. Seasonal specials begin.
+        .timeline-item
+          span.timeline-year 2015
+          p Named Best Local Bakery by Downtown Magazine for the fifth time.
+        .timeline-item
+          span.timeline-year 2024
+          p Thirty-two years in. Still opening at 6 a.m. Still running out by noon.
+
+    .about-values
+      .divider
+      h2.about-values__heading What we believe in
+      .values-grid
+        .value-card
+          span.value-icon 🌾
+          h3 Real ingredients
+          p No mixes, no shortcuts. Everything starts from scratch every single morning.
+        .value-card
+          span.value-icon 🤝
+          h3 Community first
+          p We've sponsored little league teams, funded school bake sales, and donated leftover donuts to shelters for thirty years running.
+        .value-card
+          span.value-icon ♻️
+          h3 Less waste
+          p Unsold donuts go to local food banks. Grounds go to neighborhood composting. We keep it clean.

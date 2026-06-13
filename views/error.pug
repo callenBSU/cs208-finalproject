@@ -1,6 +1,8 @@
 extends layout
 
 block content
-  h1= message
-  h2= error.status
-  pre #{error.stack}
+  section.error-page
+    h1.error-page__code= error.status || 500
+    h2.error-page__msg= message || 'Something went wrong'
+    p.error-page__detail We couldn't find that page. Try heading back home.
+    a.btn.btn--dark(href='/') Back to Home

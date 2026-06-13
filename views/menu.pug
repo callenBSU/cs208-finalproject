@@ -1,0 +1,72 @@
+extends layout
+
+block content
+  section.page-hero.page-hero--short
+    img.page-hero__logo(src='/images/logo-dark.png' alt='Downtown Donuts')
+    h1.page-hero__title Our Menu
+    p.page-hero__sub Fresh every morning. Gone by noon.
+    .hero__arc
+      svg(viewBox='0 0 1440 80' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none')
+        path(d='M0,80 Q720,0 1440,80 L1440,80 L0,80 Z' fill='#F7F7F7')
+
+  section.menu-section
+    .divider
+    h2.menu-section__cat Donuts
+    .menu-grid
+      .menu-card
+        .menu-card__emoji 🍩
+        h3.menu-card__name Classic Glazed
+        p.menu-card__desc Our original — light, airy, and covered in a thin honey glaze.
+        span.menu-card__price $1.75
+      .menu-card
+        .menu-card__emoji 🍫
+        h3.menu-card__name Chocolate Frosted
+        p.menu-card__desc Rich chocolate icing on a pillowy yeast donut. A downtown staple.
+        span.menu-card__price $2.00
+      .menu-card
+        .menu-card__emoji 🍓
+        h3.menu-card__name Strawberry Sprinkle
+        p.menu-card__desc Bright strawberry glaze with rainbow sprinkles. Weekend favorite.
+        span.menu-card__price $2.25
+      .menu-card
+        .menu-card__emoji 🍁
+        h3.menu-card__name Maple Bacon
+        p.menu-card__desc Sweet maple glaze meets savory crispy bacon. The crowd-pleaser.
+        span.menu-card__price $2.75
+      .menu-card
+        .menu-card__emoji 🌿
+        h3.menu-card__name Matcha Sesame
+        p.menu-card__desc Earthy matcha glaze with black sesame. Our seasonal rotating special.
+        span.menu-card__price $2.75
+      .menu-card
+        .menu-card__emoji 🍋
+        h3.menu-card__name Lemon Curd Filled
+        p.menu-card__desc Soft brioche filled with tangy house-made lemon curd. Worth every bite.
+        span.menu-card__price $2.50
+
+    .divider
+    h2.menu-section__cat Coffee &amp; Drinks
+    .menu-grid
+      .menu-card
+        .menu-card__emoji ☕
+        h3.menu-card__name Drip Coffee
+        p.menu-card__desc Single-origin beans, brewed fresh every hour.
+        span.menu-card__price $2.50
+      .menu-card
+        .menu-card__emoji 🥛
+        h3.menu-card__name Latte
+        p.menu-card__desc Espresso and steamed whole milk. Hot or iced.
+        span.menu-card__price $4.25
+      .menu-card
+        .menu-card__emoji 🧊
+        h3.menu-card__name Cold Brew
+        p.menu-card__desc Steeped 18 hours for a smooth, never-bitter finish.
+        span.menu-card__price $4.50
+      .menu-card
+        .menu-card__emoji 🍵
+        h3.menu-card__name Chai Latte
+        p.menu-card__desc House-spiced chai concentrate with oat or whole milk.
+        span.menu-card__price $4.00
+
+    .menu-note
+      p Menu items rotate seasonally. Ask us what's fresh today.
