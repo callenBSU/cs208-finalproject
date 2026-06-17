@@ -6,7 +6,7 @@
 
 ## Project Description
 
-Full-stack web dev final project assignment for CS208 Summer. Example website for Downtown Donuts. AI-assisted, but good chunk of work is mine. 
+Full-stack web dev final project assignment for CS208 Summer. Example website for Downtown Donuts. Hopefully everything works.
 
 ## Install the Database
 
